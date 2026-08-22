@@ -91,7 +91,7 @@ export function enumerateMoves(board: BoardToken[]): BoardToken[][] {
   board.forEach((t, ti) => {
     if (t.type !== 'digit') return
     SEG_NAMES.forEach((seg) => {
-      ;(t.on.has(seg) ? lit : unlit).push({ ti, seg })
+      (t.on.has(seg) ? lit : unlit).push({ ti, seg })
     })
   })
   const res: BoardToken[][] = []
