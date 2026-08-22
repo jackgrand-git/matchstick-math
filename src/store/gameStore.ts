@@ -20,6 +20,11 @@ export interface Settings {
 
 export type CheckResult = 'solved' | 'pool' | 'invalid' | 'wrong'
 
+export interface TimerState {
+  startAt: number
+  elapsed: number
+}
+
 export interface GameState {
   levelIdx: number
   level: Level
@@ -31,6 +36,7 @@ export interface GameState {
   settings: Settings
   solved: boolean
   hint: Hint | null
+  timer: TimerState | null
   loadLevel: (idx: number) => void
   resetLevel: () => void
   toggleSegment: (ti: number, seg: string) => void
@@ -45,9 +51,10 @@ export interface GameState {
 }
 
 // 第 1 关在 1 位数时用固定题面便于回归；否则按难度动态生成
-function makeLevel(idx: number, digits: 1 | 2 | 3): Level {
-  if (idx === 0 && digits === 1) return { ...FIXED_LEVELS[0], id: 1 }
-  const diff = diffForLevel(idx)
+function makeLevel(idx: number, digits: 1 | 2 | 3, mode: 'easy' | 'challenge'): Level {
+  if (mode === 'easy' && idx === 0 && digits === 1) return { ...FIXED_LEVELS[0], id: 1 }
+  const base = diffForLevel(idx)
+  const diff: 1 | 2 | 3 = mode === 'challenge' ? (Math.min(3, base + 1) as 1 | 2 | 3) : base
   const p = genPuzzle(diff, digits)
   if (!p) return { ...FIXED_LEVELS[0], id: idx + 1 }
   return { id: idx + 1, start: p.start, solution: p.sol, diff }
@@ -55,7 +62,7 @@ function makeLevel(idx: number, digits: 1 | 2 | 3): Level {
 
 export const useGameStore = create<GameState>((set, get) => ({
   levelIdx: 0,
-  level: makeLevel(0, 1),
+  level: makeLevel(0, 1, 'easy'),
   board: buildBoard(FIXED_LEVELS[0].start),
   pool: 0,
   moves: 0,
@@ -64,9 +71,10 @@ export const useGameStore = create<GameState>((set, get) => ({
   settings: { sound: true, digits: 1, mode: 'easy' },
   solved: false,
   hint: null,
+  timer: null,
 
   loadLevel: (idx) => {
-    const level = makeLevel(idx, get().settings.digits)
+    const level = makeLevel(idx, get().settings.digits, get().settings.mode)
     set({
       levelIdx: idx,
       level,
@@ -77,6 +85,7 @@ export const useGameStore = create<GameState>((set, get) => ({
       redoStack: [],
       solved: false,
       hint: null,
+      timer: null,
     })
   },
 
@@ -85,7 +94,7 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   toggleSegment: (ti, seg) => {
-    const { board, pool, moves, undoStack } = get()
+    const { board, pool, moves, undoStack, settings, timer } = get()
     const t = board[ti]
     if (t.type !== 'digit') return
     const on = t.on.has(seg)
@@ -93,6 +102,10 @@ export const useGameStore = create<GameState>((set, get) => ({
     const nb = cloneBoard(board)
     const nt = nb[ti] as DigitToken
     const entry: UndoEntry = { board: cloneBoard(board), pool, moves }
+    const nextTimer =
+      settings.mode === 'challenge' && timer === null
+        ? { startAt: Date.now(), elapsed: 0 }
+        : timer
     if (on) {
       nt.on.delete(seg)
       set({
@@ -102,6 +115,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         undoStack: [...undoStack, entry],
         redoStack: [],
         solved: false,
+        timer: nextTimer,
       })
     } else {
       nt.on.add(seg)
@@ -115,6 +129,7 @@ export const useGameStore = create<GameState>((set, get) => ({
         undoStack: [...undoStack, entry],
         redoStack: [],
         solved,
+        timer: nextTimer,
       })
     }
   },
@@ -157,7 +172,10 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   setMode: (mode) => {
-    set((s) => ({ settings: { ...s.settings, mode } }))
+    set((s) => ({
+      settings: { ...s.settings, mode },
+      timer: mode === 'easy' ? null : s.timer,
+    }))
   },
 
   showHint: () => {
@@ -172,11 +190,14 @@ export const useGameStore = create<GameState>((set, get) => ({
   },
 
   check: () => {
-    const { board, pool } = get()
+    const { board, pool, timer } = get()
     if (pool > 0) return 'pool'
     if (!allValid(board)) return 'invalid'
     if (boardTrue(board)) {
-      set({ solved: true })
+      set({
+        solved: true,
+        timer: timer ? { ...timer, elapsed: Date.now() - timer.startAt } : timer,
+      })
       return 'solved'
     }
     return 'wrong'

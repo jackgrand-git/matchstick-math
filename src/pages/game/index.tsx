@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { View, Text } from '@tarojs/components'
 import { useGameStore } from '../../store/gameStore'
 import Equation from '../../components/Equation'
@@ -13,9 +14,18 @@ export default function Game() {
   const settings = useGameStore((s) => s.settings)
   const solved = useGameStore((s) => s.solved)
   const hint = useGameStore((s) => s.hint)
+  const timer = useGameStore((s) => s.timer)
   const toggleSound = useGameStore((s) => s.toggleSound)
   const setDigits = useGameStore((s) => s.setDigits)
   const setMode = useGameStore((s) => s.setMode)
+
+  // challenge 计时中每 0.5s 刷新一次当前时间,显示实时 elapsed
+  const [now, setNow] = useState(0)
+  useEffect(() => {
+    if (!timer || timer.elapsed > 0) return
+    const id = setInterval(() => setNow(Date.now()), 500)
+    return () => clearInterval(id)
+  }, [timer])
 
   let helpText = '移一根火柴，让等式成立'
   if (solved) helpText = '答对啦！点「下一题」继续挑战 🎉'
@@ -65,6 +75,11 @@ export default function Game() {
         <View className='chip'>
           移动 <Text className='v'>{moves}</Text>
         </View>
+        {settings.mode === 'challenge' && timer && (
+          <View className='chip'>
+            ⏱️ <Text className='v'>{((timer.elapsed > 0 ? timer.elapsed : Math.max(0, now - timer.startAt)) / 1000).toFixed(1)}s</Text>
+          </View>
+        )}
       </View>
 
       <View className='board-wrap'>

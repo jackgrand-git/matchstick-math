@@ -12,6 +12,7 @@ export default function Controls() {
   const resetLevel = useGameStore((s) => s.resetLevel)
   const showHint = useGameStore((s) => s.showHint)
   const check = useGameStore((s) => s.check)
+  const settings = useGameStore((s) => s.settings)
 
   const onCheck = () => {
     const r = check()
@@ -28,7 +29,7 @@ export default function Controls() {
       return
     }
     Taro.showToast({
-      title: `提示:移走 ${h.removes.length} 根,放入 ${h.adds.length} 根`,
+      title: `提示:移走 ${h.removes.length} 根,放入 ${h.adds.length} 根${settings.mode === 'challenge' ? '「挑战模式提示会算时间哦」' : ''}`,
       icon: 'none',
       duration: 2500,
     })
