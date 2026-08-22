@@ -53,3 +53,17 @@
   background: transparent;
   border: 2.5px dashed #e2c2a0;
 }
+
+.seg.seg--hint {
+  animation: hintPulse 1s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2.5px #8a4f28, inset 0 0 2px rgba(255, 255, 255, 0.4), 0 2px 5px rgba(0, 0, 0, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 3px #ff7a1a, 0 0 14px 4px rgba(255, 122, 26, 0.85);
+  }
+}

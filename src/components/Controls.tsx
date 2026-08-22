@@ -21,6 +21,19 @@ export default function Controls() {
     else Taro.showToast({ title: '还不对，再想想～', icon: 'none' })
   }
 
+  const onHint = () => {
+    const h = showHint()
+    if (!h || (!h.removes.length && !h.adds.length)) {
+      Taro.showToast({ title: '已经摆好啦,点「检查」吧', icon: 'none' })
+      return
+    }
+    Taro.showToast({
+      title: `提示:移走 ${h.removes.length} 根,放入 ${h.adds.length} 根`,
+      icon: 'none',
+      duration: 2500,
+    })
+  }
+
   const onReset = () => {
     resetLevel()
     Taro.showToast({ title: '已重置', icon: 'none' })
@@ -43,7 +56,7 @@ export default function Controls() {
       <View className='btn' onClick={onReset}>
         重置
       </View>
-      <View className='btn btn--orange' onClick={showHint}>
+      <View className='btn btn--orange' onClick={onHint}>
         提示
       </View>
       <View className='btn btn--green' onClick={onCheck}>

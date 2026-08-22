@@ -39,7 +39,8 @@ export interface GameState {
   toggleSound: () => void
   setDigits: (d: 1 | 2 | 3) => void
   setMode: (mode: 'easy' | 'challenge') => void
-  showHint: () => void
+  showHint: () => Hint
+  clearHint: () => void
   check: () => CheckResult
 }
 
@@ -100,7 +101,6 @@ export const useGameStore = create<GameState>((set, get) => ({
         moves,
         undoStack: [...undoStack, entry],
         redoStack: [],
-        hint: null,
         solved: false,
       })
     } else {
@@ -114,7 +114,6 @@ export const useGameStore = create<GameState>((set, get) => ({
         moves: nextMoves,
         undoStack: [...undoStack, entry],
         redoStack: [],
-        hint: null,
         solved,
       })
     }
@@ -130,7 +129,6 @@ export const useGameStore = create<GameState>((set, get) => ({
       board: cloneBoard(prev.board),
       pool: prev.pool,
       moves: prev.moves,
-      hint: null,
       solved: false,
     })
   },
@@ -145,7 +143,6 @@ export const useGameStore = create<GameState>((set, get) => ({
       board: cloneBoard(next.board),
       pool: next.pool,
       moves: next.moves,
-      hint: null,
       solved: next.pool === 0 && allValid(next.board) && boardTrue(next.board),
     })
   },
@@ -165,7 +162,13 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   showHint: () => {
     const { board, level } = get()
-    set({ hint: computeHint(board, level.solution) })
+    const hint = computeHint(board, level.solution)
+    set({ hint })
+    return hint
+  },
+
+  clearHint: () => {
+    set({ hint: null })
   },
 
   check: () => {
