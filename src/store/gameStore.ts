@@ -14,6 +14,8 @@ export interface UndoEntry {
 
 export interface Settings {
   sound: boolean
+  digits: 1 | 2 | 3
+  mode: 'easy' | 'challenge'
 }
 
 export type CheckResult = 'solved' | 'pool' | 'invalid' | 'wrong'
@@ -35,33 +37,35 @@ export interface GameState {
   undo: () => void
   redo: () => void
   toggleSound: () => void
+  setDigits: (d: 1 | 2 | 3) => void
+  setMode: (mode: 'easy' | 'challenge') => void
   showHint: () => void
   check: () => CheckResult
 }
 
-// 第 1 关用固定题面；后续关按难度动态生成（M1 固定 1 位数）
-function makeLevel(idx: number): Level {
-  if (idx === 0) return { ...FIXED_LEVELS[0], id: 1 }
+// 第 1 关在 1 位数时用固定题面便于回归；否则按难度动态生成
+function makeLevel(idx: number, digits: 1 | 2 | 3): Level {
+  if (idx === 0 && digits === 1) return { ...FIXED_LEVELS[0], id: 1 }
   const diff = diffForLevel(idx)
-  const p = genPuzzle(diff, 1)
+  const p = genPuzzle(diff, digits)
   if (!p) return { ...FIXED_LEVELS[0], id: idx + 1 }
   return { id: idx + 1, start: p.start, solution: p.sol, diff }
 }
 
 export const useGameStore = create<GameState>((set, get) => ({
   levelIdx: 0,
-  level: makeLevel(0),
+  level: makeLevel(0, 1),
   board: buildBoard(FIXED_LEVELS[0].start),
   pool: 0,
   moves: 0,
   undoStack: [],
   redoStack: [],
-  settings: { sound: true },
+  settings: { sound: true, digits: 1, mode: 'easy' },
   solved: false,
   hint: null,
 
   loadLevel: (idx) => {
-    const level = makeLevel(idx)
+    const level = makeLevel(idx, get().settings.digits)
     set({
       levelIdx: idx,
       level,
@@ -148,6 +152,15 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   toggleSound: () => {
     set((s) => ({ settings: { ...s.settings, sound: !s.settings.sound } }))
+  },
+
+  setDigits: (d) => {
+    set((s) => ({ settings: { ...s.settings, digits: d } }))
+    get().loadLevel(get().levelIdx)
+  },
+
+  setMode: (mode) => {
+    set((s) => ({ settings: { ...s.settings, mode } }))
   },
 
   showHint: () => {

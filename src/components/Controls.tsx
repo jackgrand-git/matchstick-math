@@ -8,6 +8,7 @@ export default function Controls() {
   const loadLevel = useGameStore((s) => s.loadLevel)
   const undo = useGameStore((s) => s.undo)
   const redo = useGameStore((s) => s.redo)
+  const redoStack = useGameStore((s) => s.redoStack)
   const resetLevel = useGameStore((s) => s.resetLevel)
   const showHint = useGameStore((s) => s.showHint)
   const check = useGameStore((s) => s.check)
@@ -20,6 +21,11 @@ export default function Controls() {
     else Taro.showToast({ title: '还不对，再想想～', icon: 'none' })
   }
 
+  const onReset = () => {
+    resetLevel()
+    Taro.showToast({ title: '已重置', icon: 'none' })
+  }
+
   return (
     <View className='controls'>
       <View className='btn' onClick={() => levelIdx > 0 && loadLevel(levelIdx - 1)}>
@@ -28,10 +34,13 @@ export default function Controls() {
       <View className='btn' onClick={undo}>
         撤销
       </View>
-      <View className='btn' onClick={redo}>
+      <View
+        className={redoStack.length === 0 ? 'btn btn--disabled' : 'btn'}
+        onClick={redoStack.length === 0 ? undefined : redo}
+      >
         重做
       </View>
-      <View className='btn' onClick={resetLevel}>
+      <View className='btn' onClick={onReset}>
         重置
       </View>
       <View className='btn btn--orange' onClick={showHint}>

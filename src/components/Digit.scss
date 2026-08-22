@@ -9,7 +9,29 @@
   position: absolute;
   border-radius: 7px;
   box-sizing: border-box;
+  cursor: pointer;
   transition: background 0.2s, box-shadow 0.2s;
+}
+
+// 透明伪元素向外扩 5px，扩大点击热区但不改变火柴棍视觉粗细
+.seg::after {
+  content: '';
+  position: absolute;
+  display: block;
+}
+
+.seg.h::after {
+  left: -5px;
+  right: -5px;
+  top: -3px;
+  bottom: -3px;
+}
+
+.seg.v::after {
+  left: -3px;
+  right: -3px;
+  top: -5px;
+  bottom: -5px;
 }
 
 .seg.h {

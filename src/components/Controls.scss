@@ -37,3 +37,10 @@
   background: linear-gradient(180deg, #7db4ef, #5e9fe8);
   box-shadow: 0 4px 0 #3f7ec2;
 }
+
+.btn--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #8a5a30;
+}

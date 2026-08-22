@@ -14,6 +14,8 @@ export default function Game() {
   const solved = useGameStore((s) => s.solved)
   const hint = useGameStore((s) => s.hint)
   const toggleSound = useGameStore((s) => s.toggleSound)
+  const setDigits = useGameStore((s) => s.setDigits)
+  const setMode = useGameStore((s) => s.setMode)
 
   let helpText = '移一根火柴，让等式成立'
   if (solved) helpText = '答对啦！点「下一题」继续挑战 🎉'
@@ -27,12 +29,23 @@ export default function Game() {
     <View className='game'>
       <View className='topbar'>
         <Text className='title'>火柴棍数学</Text>
-        <View className='pill'>😊 启蒙模式</View>
+        <View
+          className={`pill pill--mode ${settings.mode === 'challenge' ? 'pill--challenge' : ''}`}
+          onClick={() => setMode(settings.mode === 'easy' ? 'challenge' : 'easy')}
+        >
+          {settings.mode === 'easy' ? '😊 启蒙模式' : '🔥 挑战模式'}
+        </View>
         <View className='seg-select'>
           <Text className='seg-label'>位数</Text>
-          <View className='seg-btn on'>1</View>
-          <View className='seg-btn'>2</View>
-          <View className='seg-btn'>3</View>
+          {([1, 2, 3] as const).map((d) => (
+            <View
+              key={d}
+              className={`seg-btn ${settings.digits === d ? 'on' : ''}`}
+              onClick={() => setDigits(d)}
+            >
+              {d}
+            </View>
+          ))}
         </View>
         <View className='pill' onClick={toggleSound}>
           {settings.sound ? '🔊 音效' : '🔇 静音'}
