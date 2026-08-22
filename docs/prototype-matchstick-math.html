@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>火柴棍数学 · 卡通版</title>
+<style>
+  :root{
+    --ink:#5a3a22; --ink2:#a07a5c; --cream:#fdf3e5; --line:#e9cba8;
+    --wood:#f0a95e; --wood-mid:#df8a3e; --wood-dark:#b96a2c; --tip:#d33f30; --tip-dark:#a82a20;
+    --frame:#d08a4f; --frame-dark:#a5652f; --stroke:#8a4f28;
+    --green:#63bd6a; --green-d:#46934c; --orange:#f0954e; --orange-d:#cf7229;
+    --blue:#5e9fe8; --blue-d:#3f7ec2; --purple:#b184dd; --purple-d:#8d5fbc;
+    --brown:#b07a48; --brown-d:#8a5a30; --gold:#f2b431;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Comic Sans MS","Chalkboard SE",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink); min-height:100vh; padding:20px 14px;
+    display:flex;justify-content:center;align-items:center;
+    background:
+      radial-gradient(1100px 560px at 12% -10%, #ffe3d0 0%, transparent 55%),
+      radial-gradient(1000px 520px at 100% 0%, #e6edfb 0%, transparent 50%),
+      linear-gradient(160deg,#ffe7d6 0%,#ffedda 55%,#eef0fb 100%);
+    background-attachment:fixed;
+  }
+  .app{width:100%;max-width:880px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .title{font-size:25px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;gap:9px;text-shadow:0 2px 0 #fff}
+  .ver{font-size:11px;font-weight:800;color:#fff;background:linear-gradient(180deg,#f0824a,#d2551f);padding:3px 9px;border-radius:999px;border:2px solid #fff;box-shadow:0 3px 0 rgba(165,101,47,.5);text-shadow:none}
+  .flame-mini{font-size:24px;display:inline-block;transform-origin:50% 90%;animation:flick 1.6s ease-in-out infinite}
+  @keyframes flick{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(5deg) scale(1.08)}}
+  .badges{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .pill{background:#fff;border:2.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 3px 0 rgba(165,101,47,.18);transition:.12s;user-select:none;color:var(--ink)}
+  .pill:hover{transform:translateY(-1px)}
+  .pill:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(165,101,47,.18)}
+  .pill.on{background:linear-gradient(180deg,#ffb266,#f0954e);color:#fff;border-color:#fff;box-shadow:0 3px 0 var(--orange-d)}
+  .level-badge{background:#fff;border:2.5px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:800;font-size:14px;box-shadow:0 3px 0 rgba(165,101,47,.18)}
+  .level-badge span{color:var(--wood-dark)}
+  .seg-select{display:inline-flex;align-items:center;background:#fff;border:2.5px solid var(--line);border-radius:999px;padding:3px;gap:3px;box-shadow:0 3px 0 rgba(165,101,47,.18)}
+  .seg-select .seg-label{font-size:13px;font-weight:800;color:var(--ink2);padding:0 3px 0 7px}
+  .seg-select .seg-btn{font-family:inherit;border:none;background:transparent;color:var(--ink2);font-weight:800;font-size:13px;padding:6px 13px;border-radius:999px;cursor:pointer;letter-spacing:0;transition:.12s}
+  .seg-select .seg-btn:hover{background:rgba(240,149,78,.14)}
+  .seg-select .seg-btn:active{transform:none;box-shadow:none}
+  .seg-select .seg-btn.on{background:linear-gradient(180deg,#ffb266,#f0954e);color:#fff;box-shadow:0 2px 0 var(--orange-d)}
+  .seg-select .seg-btn.on:hover{filter:brightness(1.03)}
+  .stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+  .chip{background:#fff;border:2.5px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:800;color:var(--ink2);display:flex;align-items:center;gap:6px;box-shadow:0 3px 0 rgba(165,101,47,.14)}
+  .chip b{color:var(--ink);font-size:16px;transition:transform .2s;font-variant-numeric:tabular-nums;font-feature-settings:'tnum'}
+  .chip.bump b{transform:scale(1.35)}
+  .chip.hide{display:none}
+  #timeChip{min-width:132px;justify-content:center}
+  #time{display:inline-block;min-width:2.8em;text-align:center;font-variant-numeric:tabular-nums}
+  .device{position:relative;background:linear-gradient(180deg,var(--frame) 0%,var(--frame-dark) 100%);border-radius:34px;padding:16px;box-shadow:0 3px 0 #8a531f,0 22px 48px rgba(150,80,30,.28);border:3px solid #b97739}
+  .screen{position:relative;background:linear-gradient(180deg,#fff9ef,var(--cream));border-radius:22px;overflow:hidden;border:3px solid #f0d9bb;min-height:320px;display:flex;flex-direction:column;justify-content:center}
+  .deco{position:absolute;pointer-events:none;z-index:0}
+  .cloud{top:22px;right:22px}
+  .cloud2{top:70px;right:90px;opacity:.85;transform:scale(.7)}
+  .board-wrap{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;align-items:center;padding:14px 18px}
+  .equation{width:100%;position:relative;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 12px;transition:.3s;zoom:1.4}
+  .pool{width:100%;background:linear-gradient(180deg,#f6dcbb,#e9c295);border:3px solid #cf9c66;border-radius:18px;padding:9px 16px;display:flex;flex-direction:column;box-shadow:inset 0 3px 8px rgba(120,70,30,.18),0 4px 0 rgba(150,90,40,.25)}
+  .pool h3{margin:0 0 7px;font-size:14px;text-align:center;font-weight:800;color:#7a4e28;display:flex;align-items:center;justify-content:center;gap:6px}
+  .pool-count{font-size:11px;color:#fff;font-weight:800;background:#c07a3c;border-radius:999px;padding:1px 9px}
+  .pool-slots{min-height:66px;border:2.5px dashed #cf9c66;border-radius:12px;padding:7px 14px;display:flex;flex-wrap:nowrap;gap:11px;align-items:center;justify-content:flex-start;background:rgba(255,250,240,.55);overflow-x:auto}
+  .pool-empty{color:#b58a5f;font-size:12.5px;margin:auto;text-align:center;font-weight:700}
+  .pool-stick{flex:0 0 auto;width:13px;height:50px;border-radius:7px;background:linear-gradient(180deg,var(--tip) 0 16%,var(--wood) 16%,var(--wood-mid) 100%);box-shadow:0 0 0 2px var(--stroke),0 2px 4px rgba(0,0,0,.2);animation:drop .28s cubic-bezier(.2,1.2,.4,1)}
+  @keyframes drop{from{transform:translateY(-10px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+  .digit{position:relative;width:66px;height:122px;flex:0 0 auto}
+  .op{font-size:58px;font-weight:900;color:var(--wood-dark);width:44px;text-align:center;user-select:none;-webkit-text-stroke:2px var(--stroke);text-shadow:0 3px 0 rgba(255,255,255,.5)}
+  .seg{position:absolute;border-radius:7px;transition:transform .12s ease,box-shadow .2s ease,background .2s}
+  .seg.h{width:50px;height:10px}
+  .seg.v{width:10px;height:50px}
+  .seg.on{cursor:pointer;background:linear-gradient(var(--dir),var(--wood) 0%,var(--wood-mid) 55%,var(--wood-dark) 100%);box-shadow:0 0 0 2.5px var(--stroke),inset 0 0 2px rgba(255,255,255,.4),0 2px 5px rgba(0,0,0,.22);animation:pop .18s ease}
+  @keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+  .seg.h.on{--dir:90deg}
+  .seg.v.on{--dir:180deg}
+  .seg.on::before{content:"";position:absolute;background:var(--tip);border-radius:7px;box-shadow:0 0 0 2.5px var(--stroke)}
+  .seg.h.on::before{left:-1px;top:-1px;width:12px;height:12px}
+  .seg.v.on::before{left:-1px;top:-1px;width:12px;height:12px}
+  .seg.on:hover{transform:scale(1.07)}
+  .seg.off{background:transparent;border:2.5px dashed #e2c2a0;cursor:pointer;border-radius:7px}
+  .seg.off:hover{border-color:var(--wood-mid);background:rgba(224,138,62,.12)}
+  .seg.hint-remove{animation:pulseR .8s infinite;box-shadow:0 0 0 4px rgba(211,63,48,.5),0 0 16px rgba(211,63,48,.5)!important;z-index:3}
+  .seg.hint-add{border-color:var(--green)!important;background:rgba(99,189,106,.2)!important;animation:pulseA .9s infinite;z-index:3}
+  @keyframes pulseR{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+  @keyframes pulseA{0%,100%{opacity:.45}50%{opacity:1}}
+  .stars{text-align:center;font-size:26px;min-height:30px;letter-spacing:4px;margin-top:8px}
+  .hintbar{text-align:center;min-height:22px;margin:6px 0 2px;font-size:14.5px;font-weight:800;color:var(--wood-dark)}
+  .controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  button{font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;border-radius:16px;padding:12px 18px;border:2.5px solid rgba(0,0,0,.06);color:#fff;transition:transform .08s,box-shadow .12s;letter-spacing:.5px}
+  button:active{transform:translateY(3px)}
+  .b-brown{background:linear-gradient(180deg,#c48c58,var(--brown));box-shadow:0 4px 0 var(--brown-d)}
+  .b-purple{background:linear-gradient(180deg,#c69ae8,var(--purple));box-shadow:0 4px 0 var(--purple-d)}
+  .b-orange{background:linear-gradient(180deg,#ffb066,var(--orange));box-shadow:0 4px 0 var(--orange-d)}
+  .b-blue{background:linear-gradient(180deg,#7db4ef,var(--blue));box-shadow:0 4px 0 var(--blue-d)}
+  .b-green{background:linear-gradient(180deg,#7fd085,var(--green));box-shadow:0 4px 0 var(--green-d);font-size:16px;padding:12px 24px}
+  button:hover{filter:brightness(1.04)}
+  button:active{box-shadow:0 1px 0 rgba(0,0,0,.2)}
+  button:disabled{opacity:.4;cursor:not-allowed;transform:none;filter:grayscale(.3)}
+  .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(24px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:16px;font-size:14.5px;font-weight:800;opacity:0;pointer-events:none;transition:.28s;z-index:50;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);border:3px solid rgba(255,255,255,.25)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.ok{background:linear-gradient(180deg,#6bc873,#46934c)}
+  .toast.err{background:linear-gradient(180deg,#ef7a6d,#d64c3f)}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+  .shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+  .help{text-align:center;color:var(--ink2);font-size:12.5px;margin-top:12px;line-height:1.6;font-weight:700}
+  .help b{color:var(--wood-dark)}
+  @media(max-width:560px){.equation{padding:8px 6px;zoom:.82}.cloud,.cloud2{display:none}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="app">
+  <div class="topbar">
+    <div>
+      <div class="title"><span class="flame-mini">🔥</span>火柴棍数学<span class="ver">卡通版</span></div>
+    </div>
+    <div class="badges">
+      <div class="pill on" id="modeToggle">😊 启蒙模式</div>
+      <div class="seg-select" id="digitSelect"><span class="seg-label">🔢</span><button class="seg-btn on" data-d="1">1位</button><button class="seg-btn" data-d="2">2位</button><button class="seg-btn" data-d="3">3位</button></div>
+      <div class="pill on" id="soundToggle">🔊 音效</div>
+      <div class="level-badge">第 <span id="levelNo">1</span> 关 · <span id="diffStar">⭐</span></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="chip" id="scoreChip">🏆 得分 <b id="score">0</b></div>
+    <div class="chip" id="starChip">⭐ 累计 <b id="totalStars">0</b></div>
+    <div class="chip" id="movesChip">👟 移动 <b id="moves">0</b> 根</div>
+    <div class="chip hide" id="timeChip">⏱️ 用时 <b id="time">0.0</b>s</div>
+  </div>
+  <div class="device">
+    <div class="screen">
+      <div class="deco cloud">
+        <svg width="96" height="52" viewBox="0 0 96 52"><path d="M22 46 q-18 0 -18 -14 q0 -13 15 -12 q3 -14 20 -12 q14 -8 24 4 q16 -2 15 14 q12 1 10 14 q-2 8 -13 8 z" fill="#ffffff" stroke="#f2cdb0" stroke-width="3"/></svg>
+      </div>
+      <div class="deco cloud cloud2">
+        <svg width="96" height="52" viewBox="0 0 96 52"><path d="M22 46 q-18 0 -18 -14 q0 -13 15 -12 q3 -14 20 -12 q14 -8 24 4 q16 -2 15 14 q12 1 10 14 q-2 8 -13 8 z" fill="#ffe6d2" stroke="#f2cdb0" stroke-width="3"/></svg>
+      </div>
+      <div class="board-wrap">
+        <div class="equation" id="equation"></div>
+        <div class="pool">
+          <h3>🧰 火柴池 <span class="pool-count" id="poolCount">0</span></h3>
+          <div class="pool-slots" id="pool"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="stars" id="starRow"></div>
+  <div class="hintbar" id="hintbar"></div>
+  <div class="controls">
+    <button class="b-brown" id="prevBtn">← 上一题</button>
+    <button class="b-purple" id="undoBtn">↶ 撤销</button>
+    <button class="b-purple" id="redoBtn">↷ 重做</button>
+    <button class="b-brown" id="resetBtn">↺ 重置</button>
+    <button class="b-orange" id="hintBtn">💡 提示</button>
+    <button class="b-green" id="checkBtn">✓ 检查答案</button>
+    <button class="b-blue" id="nextBtn">下一题 →</button>
+  </div>
+  <div class="help">
+    点击算式里<b>点亮的火柴</b>可移入火柴池；点击<b>空的虚线位置</b>可从火柴池取一根补上。<br>
+    把火柴全部用完（火柴池清空）且等式成立即过关 —— 每关都能<b>恰好移动 1 根</b>解出。
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+var DIGIT_SEGS={0:['a','b','c','d','e','f'],1:['b','c'],2:['a','b','g','e','d'],3:['a','b','g','c','d'],4:['f','g','b','c'],5:['a','f','g','c','d'],6:['a','f','g','e','d','c'],7:['a','b','c'],8:['a','b','c','d','e','f','g'],9:['a','b','c','d','f','g']};
+var SIG2DIGIT={};
+Object.keys(DIGIT_SEGS).forEach(function(d){SIG2DIGIT[DIGIT_SEGS[d].slice().sort().join('')]=+d;});
+var SEG_GEO={a:{o:'h',x:8,y:0},f:{o:'v',x:0,y:8},b:{o:'v',x:57,y:8},g:{o:'h',x:8,y:57},e:{o:'v',x:0,y:64},c:{o:'v',x:57,y:64},d:{o:'h',x:8,y:113}};
+var SEG_NAMES=['a','b','c','d','e','f','g'];
+var $=function(id){return document.getElementById(id);};
+var randInt=function(n){return Math.floor(Math.random()*n);};
+function buildBoard(tokens){return tokens.map(function(tok){if(tok==='+'||tok==='-'||tok==='=')return {type:'op',sym:tok};return {type:'digit',on:new Set(DIGIT_SEGS[+tok])};});}
+function cloneBoard(b){return b.map(function(t){return t.type==='op'?{type:'op',sym:t.sym}:{type:'digit',on:new Set(t.on)};});}
+function digitOf(t){var sig=Array.from(t.on).sort().join('');return SIG2DIGIT.hasOwnProperty(sig)?SIG2DIGIT[sig]:null;}
+function boardToChars(b){return b.map(function(t){return t.type==='op'?t.sym:String(digitOf(t));});}
+function allValid(b){return b.every(function(t){return t.type==='op'||digitOf(t)!==null;});}
+function parseBoard(b){var parts=[],num='',ok=true;b.forEach(function(t){if(t.type==='digit'){var d=digitOf(t);if(d===null)ok=false;else num+=d;}else{if(num!==''){parts.push({t:'n',v:parseInt(num,10)});num='';}parts.push({t:'o',v:t.sym});}});if(num!=='')parts.push({t:'n',v:parseInt(num,10)});return {ok:ok,parts:parts};}
+function evalSide(arr){if(!arr.length)return NaN;var acc=arr[0].v;for(var i=1;i<arr.length;i+=2){acc=arr[i].v==='+'?acc+arr[i+1].v:acc-arr[i+1].v;}return acc;}
+function boardTrue(b){var r=parseBoard(b);if(!r.ok)return false;var sides=[[]],si=0;r.parts.forEach(function(p){if(p.t==='o'&&p.v==='='){sides.push([]);si++;}else sides[si].push(p);});if(sides.length<2)return false;var vals=sides.map(evalSide);if(vals.some(function(v){return isNaN(v);}))return false;return vals.every(function(v){return v===vals[0];});}
+function tokensFrom(a,op,b,c){return String(a).split('').concat([op],String(b).split(''),['='],String(c).split(''));}
+function randomTrueEq(diff,digits){digits=digits||1;if(digits===1){var maxRes=diff===1?5:9;for(;;){var op=(diff===1)?'+':(Math.random()<0.5?'+':'-');var a,b,c;if(op==='+'){a=randInt(maxRes+1);b=randInt(maxRes+1-a);c=a+b;}else{a=randInt(10);b=randInt(a+1);c=a-b;}if(a<=9&&b<=9&&c>=0&&c<=9)return [String(a),op,String(b),'=',String(c)];}}var lo=Math.pow(10,digits-1),hi=Math.pow(10,digits)-1;for(;;){var op2=Math.random()<0.5?'+':'-';var x=lo+randInt(hi-lo+1),y=lo+randInt(hi-lo+1),z;if(op2==='+'){z=x+y;}else{if(y>x){var t=x;x=y;y=t;}z=x-y;}if(z<0)continue;return tokensFrom(x,op2,y,z);}}
+function enumerateMoves(board){var lit=[],unlit=[];board.forEach(function(t,ti){if(t.type!=='digit')return;SEG_NAMES.forEach(function(seg){(t.on.has(seg)?lit:unlit).push({ti:ti,seg:seg});});});var res=[];lit.forEach(function(L){unlit.forEach(function(U){var nb=cloneBoard(board);nb[L.ti].on.delete(L.seg);nb[U.ti].on.add(U.seg);if(allValid(nb)&&!boardTrue(nb))res.push(nb);});});return res;}
+function genPuzzle(diff,digits){digits=digits||1;for(var tries=0;tries<400;tries++){var eqTokens=randomTrueEq(diff,digits);var trueBoard=buildBoard(eqTokens);var moves=enumerateMoves(trueBoard);if(!moves.length)continue;var start=moves[randInt(moves.length)];return {start:boardToChars(start),sol:eqTokens,diff:diff,digits:digits};}return {start:['1','+','1','=','3'],sol:['1','+','1','=','2'],diff:diff,digits:1};}
+function diffForLevel(i){return i<5?1:(i<12?2:3);}
+var levels=[],curIdx=-1,board=[],pool=0,moves=0;
+var score=0,totalStars=0;
+var settings={sound:true,challenge:false,digits:1};
+var undoStack=[],redoStack=[];
+var timer=null,elapsed=0,timing=false;
+function save(){try{localStorage.setItem('matchstick_proto',JSON.stringify({score:score,totalStars:totalStars,settings:settings,reached:levels.length}));}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem('matchstick_proto'));if(s){score=s.score||0;totalStars=s.totalStars||0;if(s.settings)settings=s.settings;}}catch(e){}}
+var actx=null;
+function beep(freq,dur,type,vol){if(!settings.sound)return;try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.type=type||'sine';o.frequency.value=freq;g.gain.value=vol||0.06;o.connect(g);g.connect(actx.destination);var t=actx.currentTime;o.start(t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.stop(t+dur);}catch(e){}}
+function sfxTake(){beep(300,0.08,'triangle',0.05);}
+function sfxPlace(){beep(520,0.1,'sine',0.06);}
+function sfxErr(){beep(140,0.25,'sawtooth',0.05);}
+function sfxWin(){[523,659,784,1047].forEach(function(f,i){setTimeout(function(){beep(f,0.18,'sine',0.07);},i*90);});}
+function newPuzzle(){var i=levels.length;levels.push(genPuzzle(diffForLevel(i),settings.digits));loadLevel(i);}
+function loadLevel(i){curIdx=i;var lv=levels[i];board=buildBoard(lv.start);pool=0;moves=0;undoStack=[];redoStack=[];
+  $('levelNo').textContent=i+1;$('diffStar').textContent='⭐'.repeat(lv.diff);
+  $('hintbar').textContent='';$('starRow').textContent='';
+  stopTimer();elapsed=0;$('time').textContent='0.0';if(settings.challenge)startTimer();
+  render();updateNav();
+}
+function snapshot(){return {board:cloneBoard(board),pool:pool,moves:moves};}
+function pushUndo(){undoStack.push(snapshot());redoStack=[];updateNav();}
+function restore(s){board=cloneBoard(s.board);pool=s.pool;moves=s.moves;render();}
+function startTimer(){timing=true;var t0=Date.now()-elapsed;timer=setInterval(function(){elapsed=Date.now()-t0;$('time').textContent=(elapsed/1000).toFixed(1);},100);}
+function stopTimer(){timing=false;if(timer){clearInterval(timer);timer=null;}}
+function fitEquation(){var eq=$('equation');if(!eq)return;var dc=0,oc=0;for(var i=0;i<board.length;i++){if(board[i].type==='digit')dc++;else oc++;}var natural=dc*66+oc*44+(dc+oc-1)*14+2;var screen=document.querySelector('.screen');var avail=(screen?screen.clientWidth:820)-40;var z=Math.min(1.4,avail/natural);if(z<0.5)z=0.5;eq.style.zoom=z.toFixed(3);}
+function render(){var eq=$('equation');eq.innerHTML='';
+  board.forEach(function(t,ti){if(t.type==='op'){var o=document.createElement('div');o.className='op';o.textContent=t.sym;eq.appendChild(o);}else{var d=document.createElement('div');d.className='digit';SEG_NAMES.forEach(function(seg){var g=SEG_GEO[seg];var s=document.createElement('div');var on=t.on.has(seg);s.className='seg '+g.o+' '+(on?'on':'off');s.style.left=g.x+'px';s.style.top=g.y+'px';s.dataset.ti=ti;s.dataset.seg=seg;s.addEventListener('click',function(){onSegClick(ti,seg);});d.appendChild(s);});eq.appendChild(d);}});
+  renderPool();fitEquation();$('moves').textContent=moves;$('score').textContent=score;$('totalStars').textContent=totalStars;$('poolCount').textContent=pool;
+}
+var POOL_STICK_W=13,POOL_GAP=11,POOL_SLOT_PAD=28,POOL_BOX_PAD=32,POOL_BORDER=11,SEGS_PER_DIGIT=7;
+function updatePoolWidth(){var digitCount=0;for(var i=0;i<board.length;i++){if(board[i].type==='digit')digitCount++;}var maxSticks=Math.max(1,digitCount*SEGS_PER_DIGIT);var w=maxSticks*POOL_STICK_W+(maxSticks-1)*POOL_GAP+POOL_SLOT_PAD+POOL_BOX_PAD+POOL_BORDER;var poolEl=document.querySelector('.pool');if(poolEl){poolEl.style.width=w+'px';poolEl.style.maxWidth='100%';}}
+function renderPool(){updatePoolWidth();var p=$('pool');p.innerHTML='';if(pool===0){var e=document.createElement('div');e.className='pool-empty';e.style.margin='auto';e.innerHTML='空空的～点亮的火柴移进来';p.appendChild(e);return;}for(var k=0;k<pool;k++){var st=document.createElement('div');st.className='pool-stick';p.appendChild(st);}}
+function bump(id){var c=$(id);c.classList.add('bump');setTimeout(function(){c.classList.remove('bump');},220);}
+function onSegClick(ti,seg){clearHintHighlight();var t=board[ti];if(t.on.has(seg)){pushUndo();t.on.delete(seg);pool++;sfxTake();}else{if(pool>0){pushUndo();t.on.add(seg);pool--;moves++;bump('movesChip');sfxPlace();}else{toast('火柴池是空的，先从算式里取一根火柴 🙂');return;}}render();if(isSolved())win();}
+function isSolved(){return pool===0&&boardTrue(board);}
+function starsFor(){if(moves<=1)return 3;if(moves===2)return 2;return 1;}
+function win(){stopTimer();$('hintbar').textContent='';clearHintHighlight();var lv=levels[curIdx];
+  if(!lv.solved){lv.solved=true;var st=starsFor();lv.stars=st;var gain=st*100+(settings.challenge?Math.max(0,60-Math.floor(elapsed/1000))*5:0);lv.gain=gain;score+=gain;totalStars+=st;bump('scoreChip');bump('starChip');
+    $('starRow').textContent='⭐'.repeat(st)+'☆'.repeat(3-st);toast('🎉 太棒了！+'+gain+' 分',' ok');sfxWin();confetti();save();
+  }else{$('starRow').textContent='⭐'.repeat(lv.stars||3)+'☆'.repeat(3-(lv.stars||3));toast('✓ 正确！',' ok');}
+  render();updateNav();
+}
+function updateNav(){$('prevBtn').disabled=(curIdx<=0);$('undoBtn').disabled=(undoStack.length===0);$('redoBtn').disabled=(redoStack.length===0);}
+function computeHint(){var sol=levels[curIdx].sol,removes=[],adds=[];for(var ti=0;ti<board.length;ti++){var t=board[ti];if(t.type!=='digit')continue;var want=new Set(DIGIT_SEGS[+sol[ti]]);SEG_NAMES.forEach(function(seg){var has=t.on.has(seg),need=want.has(seg);if(has&&!need)removes.push({ti:ti,seg:seg});if(!has&&need)adds.push({ti:ti,seg:seg});});}return {removes:removes,adds:adds};}
+function clearHintHighlight(){var els=document.querySelectorAll('.hint-remove,.hint-add');for(var i=0;i<els.length;i++)els[i].classList.remove('hint-remove','hint-add');}
+function showHint(){clearHintHighlight();var h=computeHint();if(h.removes.length){var r=h.removes[0];highlight(r.ti,r.seg,'hint-remove');$('hintbar').textContent='💡 把高亮的这根火柴移入火柴池';}else if(h.adds.length){var a=h.adds[0];if(pool===0){$('hintbar').textContent='💡 先从算式里取一根火柴放进火柴池';return;}highlight(a.ti,a.seg,'hint-add');$('hintbar').textContent='💡 把火柴放到高亮的虚线位置';}else{$('hintbar').textContent='💡 已经摆好啦，点「检查答案」吧！';}}
+function highlight(ti,seg,cls){var el=document.querySelector('.seg[data-ti="'+ti+'"][data-seg="'+seg+'"]');if(el)el.classList.add(cls);}
+function checkAnswer(){if(pool>0){toast('火柴池里还有火柴，先全部放回算式里 🧰');shake();sfxErr();return;}if(!allValid(board)){toast('有数字还没拼好，再调整一下 🔧');shake();sfxErr();return;}if(boardTrue(board)){win();}else{toast('还不对，再想想～',' err');shake();sfxErr();}}
+function shake(){var e=$('equation');e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');}
+var toastTimer=null;
+function toast(msg,cls){var el=$('toast');el.textContent=msg;el.className='toast show'+(cls||'');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.className='toast'+(cls||'');},1900);}
+var cvs=$('confetti'),ctx=cvs.getContext('2d'),parts=[],raf=null;
+function sizeCanvas(){cvs.width=innerWidth;cvs.height=innerHeight;}
+sizeCanvas();addEventListener('resize',function(){sizeCanvas();fitEquation();});
+function confetti(){var colors=['#e0813c','#e6a92b','#46a171','#5e9fe8','#df84a8','#c1362b'];for(var i=0;i<130;i++){parts.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight/2-60,vx:(Math.random()-.5)*11,vy:Math.random()*-13-4,g:.35+Math.random()*.2,s:6+Math.random()*7,c:colors[i%colors.length],r:Math.random()*6,vr:(Math.random()-.5)*.4,life:90+Math.random()*40});}if(!raf)raf=requestAnimationFrame(tick);}
+function tick(){ctx.clearRect(0,0,cvs.width,cvs.height);parts=parts.filter(function(p){return p.life>0&&p.y<innerHeight+40;});parts.forEach(function(p){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life--;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.globalAlpha=Math.max(0,Math.min(1,p.life/40));ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);ctx.restore();});if(parts.length)raf=requestAnimationFrame(tick);else{raf=null;ctx.clearRect(0,0,cvs.width,cvs.height);}}
+$('prevBtn').addEventListener('click',function(){if(curIdx>0)loadLevel(curIdx-1);});
+$('nextBtn').addEventListener('click',function(){if(curIdx<levels.length-1)loadLevel(curIdx+1);else newPuzzle();});
+$('resetBtn').addEventListener('click',function(){loadLevel(curIdx);toast('已重置本关');});
+$('undoBtn').addEventListener('click',function(){if(undoStack.length){redoStack.push(snapshot());restore(undoStack.pop());clearHintHighlight();updateNav();}});
+$('redoBtn').addEventListener('click',function(){if(redoStack.length){undoStack.push(snapshot());restore(redoStack.pop());clearHintHighlight();updateNav();if(isSolved())win();}});
+$('hintBtn').addEventListener('click',showHint);
+$('checkBtn').addEventListener('click',checkAnswer);
+$('modeToggle').addEventListener('click',function(){settings.challenge=!settings.challenge;this.textContent=settings.challenge?'⚡ 挑战模式':'😊 启蒙模式';$('timeChip').classList.toggle('hide',!settings.challenge);save();loadLevel(curIdx);});
+$('soundToggle').addEventListener('click',function(){settings.sound=!settings.sound;this.classList.toggle('on',settings.sound);this.textContent=settings.sound?'🔊 音效':'🔇 静音';save();});
+function setDigitSeg(){var bs=document.querySelectorAll('#digitSelect .seg-btn');for(var i=0;i<bs.length;i++){bs[i].classList.toggle('on',+bs[i].dataset.d===settings.digits);}}
+(function(){var bs=document.querySelectorAll('#digitSelect .seg-btn');for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){var d=+this.dataset.d;if(d===settings.digits)return;settings.digits=d;setDigitSeg();save();levels[curIdx]=genPuzzle(diffForLevel(curIdx),settings.digits);loadLevel(curIdx);});}})();
+load();
+$('soundToggle').className='pill'+(settings.sound?' on':'');$('soundToggle').textContent=settings.sound?'🔊 音效':'🔇 静音';
+$('modeToggle').textContent=settings.challenge?'⚡ 挑战模式':'😊 启蒙模式';$('modeToggle').className='pill on';$('timeChip').classList.toggle('hide',!settings.challenge);
+if(!settings.digits)settings.digits=1;setDigitSeg();
+newPuzzle();
+</script>
+</body>
+</html>
