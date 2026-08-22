@@ -1,0 +1,20 @@
+.equation {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+.op {
+  font-size: 48px;
+  font-weight: 900;
+  color: #b96a2c;
+  width: 40px;
+  text-align: center;
+  flex: 0 0 auto;
+}

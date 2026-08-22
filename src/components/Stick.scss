@@ -1,0 +1,19 @@
+.stick {
+  display: inline-block;
+  width: 13px;
+  height: 50px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #d33f30 0%, #d33f30 16%, #f0a95e 16%, #df8a3e 100%);
+  box-shadow: 0 0 0 2px #8a4f28, 0 2px 4px rgba(0, 0, 0, 0.2);
+  flex: 0 0 auto;
+}
+
+.stick--sm {
+  width: 11px;
+  height: 42px;
+}
+
+.stick--lg {
+  width: 16px;
+  height: 60px;
+}

@@ -1,0 +1,39 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.btn {
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+  border-radius: 16px;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, #c48c58, #b07a48);
+  box-shadow: 0 4px 0 #8a5a30;
+  text-align: center;
+  min-width: 72px;
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #8a5a30;
+}
+
+.btn--orange {
+  background: linear-gradient(180deg, #ffb066, #f0954e);
+  box-shadow: 0 4px 0 #cf7229;
+}
+
+.btn--green {
+  background: linear-gradient(180deg, #7fd085, #63bd6a);
+  box-shadow: 0 4px 0 #46934c;
+}
+
+.btn--blue {
+  background: linear-gradient(180deg, #7db4ef, #5e9fe8);
+  box-shadow: 0 4px 0 #3f7ec2;
+}

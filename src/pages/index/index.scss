@@ -1,0 +1,39 @@
+.home {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff9ef, #fdf3e5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 40px 24px;
+  box-sizing: border-box;
+}
+
+.home-title {
+  font-size: 44px;
+  font-weight: 900;
+  color: #5a3a22;
+}
+
+.home-sub {
+  font-size: 16px;
+  font-weight: 700;
+  color: #a07a5c;
+}
+
+.home-btn {
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  padding: 16px 48px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #ffb066, #f0954e);
+  box-shadow: 0 6px 0 #cf7229;
+}
+
+.home-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #cf7229;
+}

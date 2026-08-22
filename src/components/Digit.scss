@@ -1,0 +1,33 @@
+.digit {
+  position: relative;
+  width: 66px;
+  height: 122px;
+  flex: 0 0 auto;
+}
+
+.seg {
+  position: absolute;
+  border-radius: 7px;
+  box-sizing: border-box;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.seg.h {
+  width: 50px;
+  height: 10px;
+}
+
+.seg.v {
+  width: 10px;
+  height: 50px;
+}
+
+.seg.on {
+  background: linear-gradient(180deg, #f0a95e 0%, #df8a3e 55%, #b96a2c 100%);
+  box-shadow: 0 0 0 2.5px #8a4f28, inset 0 0 2px rgba(255, 255, 255, 0.4), 0 2px 5px rgba(0, 0, 0, 0.22);
+}
+
+.seg.off {
+  background: transparent;
+  border: 2.5px dashed #e2c2a0;
+}

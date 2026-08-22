@@ -1,0 +1,125 @@
+.game {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff9ef, #fdf3e5);
+  padding: 16px 12px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 900;
+  color: #5a3a22;
+  margin-right: 4px;
+}
+
+.pill {
+  background: #fff;
+  border: 2.5px solid #e9cba8;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 800;
+  font-size: 13px;
+  color: #5a3a22;
+  box-shadow: 0 3px 0 rgba(165, 101, 47, 0.18);
+}
+
+.level-badge {
+  background: #fff;
+  border: 2.5px solid #e9cba8;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 0 3px 0 rgba(165, 101, 47, 0.18);
+  color: #5a3a22;
+}
+
+.level-badge .n {
+  color: #b96a2c;
+}
+
+.seg-select {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 2.5px solid #e9cba8;
+  border-radius: 999px;
+  padding: 3px;
+  gap: 3px;
+  box-shadow: 0 3px 0 rgba(165, 101, 47, 0.18);
+}
+
+.seg-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: #a07a5c;
+  padding: 0 3px 0 7px;
+}
+
+.seg-btn {
+  font-size: 13px;
+  font-weight: 800;
+  color: #a07a5c;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.seg-btn.on {
+  background: linear-gradient(180deg, #ffb266, #f0954e);
+  color: #fff;
+}
+
+.chips {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.chip {
+  background: #fff;
+  border: 2.5px solid #e9cba8;
+  border-radius: 999px;
+  padding: 7px 15px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #a07a5c;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 3px 0 rgba(165, 101, 47, 0.14);
+}
+
+.chip .v {
+  color: #5a3a22;
+  font-size: 16px;
+}
+
+.board-wrap {
+  background: linear-gradient(180deg, #fff9ef, #fdf3e5);
+  border: 3px solid #f0d9bb;
+  border-radius: 22px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 4px 0 rgba(150, 80, 30, 0.15);
+}
+
+.help {
+  text-align: center;
+  color: #a07a5c;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
