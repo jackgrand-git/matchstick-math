@@ -1,68 +1,130 @@
 # 火柴棍数学 (matchstick-math)
 
-> 6-10 岁数学启蒙：移动一根火柴让假等式成立
+> 6-10 岁数学启蒙:移动一根火柴让假等式成立
+
+## 演示
+
+在线 demo: <https://matchstick-math.vercel.app> *(部署后填)*
 
 ## 项目状态
 
-- **M0**（脚手架）— ✅ 当前
-- **M1**（核心玩法）— 待启动
-- **M2**（生成器 + Vitest 单测，1/2/3 位数各 2000 关）— 待启动
+- **M0**(脚手架: Taro 4.2.1 + React 18 + Zustand + Vitest + ESLint/Prettier)— ✅
+- **M1**(核心玩法: 七段渲染 + Zustand store + 7 控件)— ✅
+- **M2**(关卡生成器 + 6000 关 Vitest 单测, 1/2/3 位数)— ✅
+- **QA Round 1**(5 个 bug 修复: 重做/重置 disabled 视觉 + 位数/模式/重置 toast + 点击区扩大)— ✅
+- **QA Round 2**(bug 6 提示反馈 + bug 7 模式行为差异: 计时 + 难度 + toast)— ✅
 
 ## 栈
 
-- **Taro 4.x** + React 18 + TypeScript
-- **Zustand**（状态管理）
-- **Vitest**（单测）
-- **pnpm**（包管理）
+- **Taro 4.2** + React 18 + TypeScript 5
+- **Zustand 4.5**(状态管理)
+- **Vitest 2.1**(单测)
+- **pnpm 9**(包管理)
+- **ESLint 8 + Prettier 3**(代码规范)
 
-## 命令
+## 本地开发
 
 ```bash
-pnpm install              # 安装依赖
-pnpm dev:h5               # H5 开发模式（带 watch）
-pnpm build:h5             # 构建 H5 → dist/
-pnpm build:weapp          # 构建微信小程序 → dist/
+pnpm install              # 装依赖(首次需要)
+pnpm dev:h5               # H5 dev server(10086 端口,HMR)
+pnpm build:h5             # H5 构建 → dist/
+pnpm build:weapp          # 微信小程序构建 → dist/(需 AppID)
 pnpm test                 # 跑 Vitest 单测
 pnpm test:watch           # 单测 watch 模式
+pnpm lint                 # ESLint
+pnpm format               # Prettier
 ```
+
+## 部署
+
+### Vercel 一键部署(推荐,5 分钟上线)
+
+`vercel.json` 已就位(Vercel 自动读取 build/output 配置)。
+
+1. 打开 https://vercel.com/new
+2. **Continue with GitHub** → 授权 Vercel
+3. **Import** `jackgrand-git/matchstick-math` repo
+4. 配置(vercel.json 已覆盖):
+ - Build Command: `pnpm install --frozen-lockfile && pnpm build:h5`
+ - Output Directory: `dist`
+ - Node Version: 22
+5. **Deploy** → 1-2 分钟后拿到 `https://matchstick-math-xxx.vercel.app`
+6. 可绑自定义域名(Settings → Domains)
+
+### Cloudflare Pages 备选
+
+1. https://dash.cloudflare.com → Workers & Pages → Create → Pages → Connect Git
+2. 选 `jackgrand-git/matchstick-math` repo
+3. Build command: `pnpm install --frozen-lockfile && pnpm build:h5`
+4. Build output: `dist`
+5. Environment variable: `NODE_VERSION=22`
+6. **Save and Deploy**
+
+### 微信小程序(需 AppID,目前 touristappid 占位)
+
+1. https://mp.weixin.qq.com 注册小程序拿 AppID
+2. `sed -i '' 's/touristappid/wx你的AppID/' project.config.json`
+3. `pnpm build:weapp` → 用微信开发者工具导入 `dist/`
 
 ## 目录
 
 ```
 .
-├── app.config.ts                # Taro 多端配置
-├── app.ts                        # H5 入口（Vue 模式预留）
-├── babel.config.js
+├── app.config.ts
 ├── package.json
-├── project.config.json          # 微信小程序配置
 ├── tsconfig.json
+├── babel.config.js
 ├── vitest.config.ts
+├── vercel.json                    # Vercel 部署配置
+├── project.config.json            # 微信小程序配置
+├── config/index.ts                # Taro build 配置
+├── docs/
+│   ├── M0_VERIFY.md               # M0 脚手架验证报告
+│   └── prototype-matchstick-math.html  # 算法原型(真值来源)
 └── src/
-    ├── app.config.ts            # 页面注册
-    ├── app.tsx                  # React App 入口
-    ├── index.html               # H5 HTML 模板
-    ├── pages/
-    │   ├── index/               # 首页（点火柴棍 → 进入游戏）
-    │   └── game/                # 游戏页（M1 占位）
-    ├── core/                    # M1 移植：segments / board / generator
-    ├── store/                   # M1：Zustand store
-    ├── components/              # M1：UI 组件
-    ├── utils/                   # 工具函数
-    └── assets/                  # 静态资源
+    ├── app.config.ts
+    ├── app.tsx
+    ├── index.html
+    ├── core/                      # ⭐ 纯逻辑层(零 UI,可被单测引用)
+    │   ├── segments.ts            # 七段码 + 几何
+    │   ├── board.ts               # 棋盘 + 真假判定
+    │   ├── hints.ts               # 提示计算
+    │   ├── generator.ts           # 关卡生成(反向构造,保证可解)
+    │   └── generator.test.ts      # Vitest 6000 关单测
+    ├── store/gameStore.ts         # Zustand store
+    ├── components/                # Taro UI 组件
+    │   ├── Digit.tsx + .scss
+    │   ├── Stick.tsx + .scss
+    │   ├── Pool.tsx + .scss
+    │   ├── Equation.tsx + .scss
+    │   └── Controls.tsx + .scss
+    └── pages/
+        ├── index/                 # 首页"开始游戏"
+        └── game/                  # 游戏页(接通 store + 7 控件)
 ```
 
-## 原型参考
+## 测试
 
-`docs/prototype-matchstick-math.html` 是大羊写的可玩原型，已读取核心算法：
-- `DIGIT_SEGS` — 数字 → 七段码映射
-- `SEG_GEO` — 七段码几何位置（h/v 方向 + 坐标）
-- `buildBoard` / `cloneBoard` / `parseBoard` — 棋盘状态管理
-- `randomTrueEq` + `enumerateMoves` + `genPuzzle` — 关卡生成
-- `computeHint` — 提示逻辑
-- 渲染 + UI handlers（onSegClick / win / check / hint）
+```bash
+pnpm test
+# 输出: Test Files 1 passed (1) / Tests 3 passed (3)
+# digits 1/2/3 各 2000 关,全部 1 步可解
+```
 
-M1 直接将这些迁移到 `src/core/` + `src/components/`，目标：可玩的 1 关。
+## 7 个 commit 历史
 
-## 范围外（暂不做）
+```
+90d4cbd fix: bug 7 - 启蒙/挑战模式行为差异
+73a42be fix: bug 6 - 提示按钮无反馈
+7b27459 fix: 5 bugs from manual QA
+6971eda chore(lint): 移除 generator.ts 多余分号
+df20364 M2 关卡生成器 + Vitest 6000 关单测
+d8de820 M1 核心玩法 + 七段渲染 + Zustand store
+7560cd7 M0 脚手架 + lint 配置 + 验证报告
+```
 
-排行榜 / 分享 / 微信云开发 / 美术定稿。
+## 仓库
+
+- GitHub: https://github.com/jackgrand-git/matchstick-math
+- 原型备份: `~/matchstick-handoff/火柴棍数学 · OpenClaw 工作交接单（Taro 双端工程化）/matchstick-math.html`
+- Obsidian: `/Users/jackgrand/Documents/Obsidian Vault/Projects/matchstick-math/README.md`
